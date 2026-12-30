@@ -1,9 +1,3 @@
-"""Build or rebuild the MythosExplorer SQLite database from schema.sql and seed.sql.
-
-Usage:
-    python sql/init_db.py
-"""
-
 from __future__ import annotations
 
 import sqlite3

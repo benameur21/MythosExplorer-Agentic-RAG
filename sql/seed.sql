@@ -29,35 +29,50 @@ INSERT INTO civilizations (name, region, era, primary_source, description) VALUE
 );
 
 -- 2. Deities (21 rows across 3 civilizations)
+-- Parent links are applied via UPDATE statements below so self-FK subqueries always resolve.
 -- Greek (7)
-INSERT INTO deities (name, civilization_id, domain, role, symbol, parent_deity_id, alignment_note) VALUES
-('Chaos',   (SELECT id FROM civilizations WHERE name = 'Greek'), 'Primordial Void',      'First primordial entity before earth and sky',           'Void / Abyss',        NULL,                                           'Primordial'),
-('Gaia',    (SELECT id FROM civilizations WHERE name = 'Greek'), 'Earth',                'Primordial mother of the Earth, Titans, and sky',        'Earth / Mountain',    (SELECT id FROM deities WHERE name = 'Chaos'),  'Primordial'),
-('Uranus',  (SELECT id FROM civilizations WHERE name = 'Greek'), 'Sky',                  'Primordial sky god, father of the Titans',               'Starry Sky',          (SELECT id FROM deities WHERE name = 'Gaia'),   'Primordial'),
-('Cronus',  (SELECT id FROM civilizations WHERE name = 'Greek'), 'Time / Harvest',       'Leader of the Titans who overthrew Uranus',              'Sickle',              (SELECT id FROM deities WHERE name = 'Uranus'), 'Titan'),
-('Zeus',    (SELECT id FROM civilizations WHERE name = 'Greek'), 'Sky / Thunder / Law',  'King of the Olympians, victor over the Titans & Typhoeus','Thunderbolt / Eagle', (SELECT id FROM deities WHERE name = 'Cronus'), 'Olympian'),
-('Typhoeus',(SELECT id FROM civilizations WHERE name = 'Greek'), 'Storm / Chaos Monster','Monstrous hundred-headed dragon defeated by Zeus',       'Serpent / Fire',      (SELECT id FROM deities WHERE name = 'Gaia'),   'Monster'),
-('Athena',  (SELECT id FROM civilizations WHERE name = 'Greek'), 'Wisdom / Strategy',    'Goddess born from Zeus''s head',                        'Owl / Aegis',         (SELECT id FROM deities WHERE name = 'Zeus'),   'Olympian');
+INSERT INTO deities (name, civilization_id, domain, role, symbol, alignment_note) VALUES
+('Chaos',   (SELECT id FROM civilizations WHERE name = 'Greek'), 'Primordial Void',      'First primordial entity before earth and sky',            'Void / Abyss',         'Primordial'),
+('Gaia',    (SELECT id FROM civilizations WHERE name = 'Greek'), 'Earth',                'Primordial mother of the Earth, Titans, and sky',         'Earth / Mountain',     'Primordial'),
+('Uranus',  (SELECT id FROM civilizations WHERE name = 'Greek'), 'Sky',                  'Primordial sky god, father of the Titans',                'Starry Sky',           'Primordial'),
+('Cronus',  (SELECT id FROM civilizations WHERE name = 'Greek'), 'Time / Harvest',       'Leader of the Titans who overthrew Uranus',               'Sickle',               'Titan'),
+('Zeus',    (SELECT id FROM civilizations WHERE name = 'Greek'), 'Sky / Thunder / Law',  'King of the Olympians, victor over the Titans & Typhoeus','Thunderbolt / Eagle',  'Olympian'),
+('Typhoeus',(SELECT id FROM civilizations WHERE name = 'Greek'), 'Storm / Chaos Monster','Monstrous hundred-headed dragon defeated by Zeus',        'Serpent / Fire',       'Monster'),
+('Athena',  (SELECT id FROM civilizations WHERE name = 'Greek'), 'Wisdom / Strategy',    'Goddess born from Zeus''s head',                         'Owl / Aegis',          'Olympian');
 
 -- Egyptian (7)
-INSERT INTO deities (name, civilization_id, domain, role, symbol, parent_deity_id, alignment_note) VALUES
-('Ra',      (SELECT id FROM civilizations WHERE name = 'Egyptian'), 'Sun / Creation',       'Supreme solar deity sailing across the sky',          'Solar Disk',          NULL,                                            'Creator'),
-('Geb',     (SELECT id FROM civilizations WHERE name = 'Egyptian'), 'Earth',                'God of the earth, father of Osiris, Isis, and Seth',  'Goose / Earth',       (SELECT id FROM deities WHERE name = 'Ra'),      'Ennead'),
-('Osiris',  (SELECT id FROM civilizations WHERE name = 'Egyptian'), 'Underworld / Rebirth', 'Murdered and resurrected king of the dead',           'Crook and Flail',     (SELECT id FROM deities WHERE name = 'Geb'),     'Ennead'),
-('Isis',    (SELECT id FROM civilizations WHERE name = 'Egyptian'), 'Magic / Motherhood',   'Devoted wife of Osiris who restored him',             'Throne / Wings',      (SELECT id FROM deities WHERE name = 'Geb'),     'Ennead'),
-('Seth',    (SELECT id FROM civilizations WHERE name = 'Egyptian'), 'Chaos / Storms / Desert','Rival brother who killed and dismembered Osiris',   'Was-scepter / Typhon', (SELECT id FROM deities WHERE name = 'Geb'),    'Ennead / Chaos'),
-('Horus',   (SELECT id FROM civilizations WHERE name = 'Egyptian'), 'Kingship / Sky',       'Son of Isis and Osiris who avenged his father',       'Falcon / Eye of Horus',(SELECT id FROM deities WHERE name = 'Osiris'), 'Royal'),
-('Anubis',  (SELECT id FROM civilizations WHERE name = 'Egyptian'), 'Mummification / Dead', 'Jackal-headed guide of souls in the afterlife',       'Jackal / Scales',     (SELECT id FROM deities WHERE name = 'Osiris'), 'Funerary');
+INSERT INTO deities (name, civilization_id, domain, role, symbol, alignment_note) VALUES
+('Ra',      (SELECT id FROM civilizations WHERE name = 'Egyptian'), 'Sun / Creation',       'Supreme solar deity sailing across the sky',         'Solar Disk',           'Creator'),
+('Geb',     (SELECT id FROM civilizations WHERE name = 'Egyptian'), 'Earth',                'God of the earth, father of Osiris, Isis, and Seth', 'Goose / Earth',        'Ennead'),
+('Osiris',  (SELECT id FROM civilizations WHERE name = 'Egyptian'), 'Underworld / Rebirth', 'Murdered and resurrected king of the dead',          'Crook and Flail',      'Ennead'),
+('Isis',    (SELECT id FROM civilizations WHERE name = 'Egyptian'), 'Magic / Motherhood',   'Devoted wife of Osiris who restored him',            'Throne / Wings',       'Ennead'),
+('Seth',    (SELECT id FROM civilizations WHERE name = 'Egyptian'), 'Chaos / Storms / Desert','Rival brother who killed and dismembered Osiris',  'Was-scepter / Typhon', 'Ennead / Chaos'),
+('Horus',   (SELECT id FROM civilizations WHERE name = 'Egyptian'), 'Kingship / Sky',       'Son of Isis and Osiris who avenged his father',      'Falcon / Eye of Horus','Royal'),
+('Anubis',  (SELECT id FROM civilizations WHERE name = 'Egyptian'), 'Mummification / Dead', 'Jackal-headed guide of souls in the afterlife',      'Jackal / Scales',      'Funerary');
 
 -- Norse (7)
-INSERT INTO deities (name, civilization_id, domain, role, symbol, parent_deity_id, alignment_note) VALUES
-('Ymir',    (SELECT id FROM civilizations WHERE name = 'Norse'), 'Primordial Frost',     'Primordial giant whose body formed the world',           'Ice / Giant',         NULL,                                           'Primordial Giant'),
-('Odin',    (SELECT id FROM civilizations WHERE name = 'Norse'), 'Wisdom / War / Magic', 'Allfather and chief of the Aesir gods',                  'Spear Gungnir / Ravens', NULL,                                        'Aesir'),
-('Thor',    (SELECT id FROM civilizations WHERE name = 'Norse'), 'Thunder / Protection', 'Champion of the Aesir against giants and serpents',      'Hammer Mjollnir',     (SELECT id FROM deities WHERE name = 'Odin'),   'Aesir'),
-('Loki',    (SELECT id FROM civilizations WHERE name = 'Norse'), 'Trickery / Fire',      'Shape-shifting trickster tied to Ragnarok',              'Flames / Serpent',    NULL,                                           'Jotun / Aesir'),
-('Fenrir',  (SELECT id FROM civilizations WHERE name = 'Norse'), 'Destruction / Wolf',   'Monstrous wolf bound by the gods until Ragnarok',        'Chains / Wolf',       (SELECT id FROM deities WHERE name = 'Loki'),   'Monster'),
-('Jormungandr', (SELECT id FROM civilizations WHERE name = 'Norse'), 'World Serpent / Sea', 'Midgard Serpent encircling the earth, rival of Thor', 'Coiled Serpent',      (SELECT id FROM deities WHERE name = 'Loki'),   'Monster'),
-('Baldr',   (SELECT id FROM civilizations WHERE name = 'Norse'), 'Light / Peace',        'Beloved god whose death heralds Ragnarok',               'Sunbeam / Mistletoe', (SELECT id FROM deities WHERE name = 'Odin'),   'Aesir');
+INSERT INTO deities (name, civilization_id, domain, role, symbol, alignment_note) VALUES
+('Ymir',        (SELECT id FROM civilizations WHERE name = 'Norse'), 'Primordial Frost',     'Primordial giant whose body formed the world',          'Ice / Giant',            'Primordial Giant'),
+('Odin',        (SELECT id FROM civilizations WHERE name = 'Norse'), 'Wisdom / War / Magic', 'Allfather and chief of the Aesir gods',                 'Spear Gungnir / Ravens', 'Aesir'),
+('Thor',        (SELECT id FROM civilizations WHERE name = 'Norse'), 'Thunder / Protection', 'Champion of the Aesir against giants and serpents',     'Hammer Mjollnir',        'Aesir'),
+('Loki',        (SELECT id FROM civilizations WHERE name = 'Norse'), 'Trickery / Fire',      'Shape-shifting trickster tied to Ragnarok',             'Flames / Serpent',       'Jotun / Aesir'),
+('Fenrir',      (SELECT id FROM civilizations WHERE name = 'Norse'), 'Destruction / Wolf',   'Monstrous wolf bound by the gods until Ragnarok',       'Chains / Wolf',          'Monster'),
+('Jormungandr', (SELECT id FROM civilizations WHERE name = 'Norse'), 'World Serpent / Sea',  'Midgard Serpent encircling the earth, rival of Thor',   'Coiled Serpent',         'Monster'),
+('Baldr',       (SELECT id FROM civilizations WHERE name = 'Norse'), 'Light / Peace',        'Beloved god whose death heralds Ragnarok',              'Sunbeam / Mistletoe',    'Aesir');
+
+-- Populate self-referencing parent_deity_id links cleanly after all rows exist
+UPDATE deities SET parent_deity_id = (SELECT id FROM deities WHERE name = 'Chaos')  WHERE name = 'Gaia';
+UPDATE deities SET parent_deity_id = (SELECT id FROM deities WHERE name = 'Gaia')   WHERE name IN ('Uranus', 'Typhoeus');
+UPDATE deities SET parent_deity_id = (SELECT id FROM deities WHERE name = 'Uranus') WHERE name = 'Cronus';
+UPDATE deities SET parent_deity_id = (SELECT id FROM deities WHERE name = 'Cronus') WHERE name = 'Zeus';
+UPDATE deities SET parent_deity_id = (SELECT id FROM deities WHERE name = 'Zeus')   WHERE name = 'Athena';
+
+UPDATE deities SET parent_deity_id = (SELECT id FROM deities WHERE name = 'Ra')     WHERE name = 'Geb';
+UPDATE deities SET parent_deity_id = (SELECT id FROM deities WHERE name = 'Geb')    WHERE name IN ('Osiris', 'Isis', 'Seth');
+UPDATE deities SET parent_deity_id = (SELECT id FROM deities WHERE name = 'Osiris') WHERE name IN ('Horus', 'Anubis');
+
+UPDATE deities SET parent_deity_id = (SELECT id FROM deities WHERE name = 'Odin')   WHERE name IN ('Thor', 'Baldr');
+UPDATE deities SET parent_deity_id = (SELECT id FROM deities WHERE name = 'Loki')   WHERE name IN ('Fenrir', 'Jormungandr');
 
 -- 3. Myths & Legends (15 rows across 3 civilizations)
 INSERT INTO myths (title, civilization_id, primary_deity_id, theme, estimated_period, summary, primary_source) VALUES
