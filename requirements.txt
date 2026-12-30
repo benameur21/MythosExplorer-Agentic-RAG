@@ -1,11 +1,26 @@
 # Interface Web
-streamlit>=1.35.0
+starlette>=0.37.0
+uvicorn>=0.30.0
+python-multipart>=0.0.9
 
 # Parsing & extraction PDF
 pymupdf>=1.24.0
 
 # Découpage de texte (Chunking)
 langchain-text-splitters>=0.2.0
+
+# Agentic RAG (LangChain / LangGraph / Groq)
+langchain>=0.3.0
+langchain-core>=0.3.0
+langchain-groq>=0.2.0
+langgraph>=0.2.0
+
+# Web Search (Tavily)
+tavily-python>=0.5.0
+
+# MCP Server & Client Adapters (Bonus +1)
+mcp>=1.2.0
+langchain-mcp-adapters>=0.1.0
 
 # Embeddings multilingues
 sentence-transformers>=2.7.0

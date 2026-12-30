@@ -47,6 +47,7 @@ vector_store/
 vectorstore/
 *.sqlite3
 *.db
+!data/mythos.db
 
 # ==============================
 # Models & embeddings
