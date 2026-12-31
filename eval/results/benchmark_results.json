@@ -1,0 +1,269 @@
+[
+  {
+    "id": "doc_1",
+    "category": "doc_only",
+    "question": "What are the primordial entities at the beginning of Hesiod's Theogony?",
+    "classic": {
+      "system": "classic_rag",
+      "answer": "The **primordial entities** that Hesiod presents at the very start of the *Theogony* are **Earth (Gaia)** and **Heaven (Uranus)**.  \n\n- Earth is described as a disk surrounded by the river Oceanus and floating upon a waste of waters, the foundation of all things [hesiod_theogony.pdf, p. 3].  \n- Heaven is the counterpart to Earth; Gaia “lay with Heaven” and together they begot the first generation of gods [hesiod_theogony.pdf, p. 3].\n\n**Sources used**\n\n- *hesiod_theogony.pdf*, page 3.",
+      "latency_ms": 20828.71,
+      "llm_calls": 1,
+      "input_tokens": null,
+      "output_tokens": null,
+      "total_tokens": null,
+      "tool_calls": 1,
+      "reflection_retries": 0,
+      "source_types": [
+        "documents"
+      ],
+      "source_count": 4,
+      "insufficient_context": false,
+      "error": null
+    },
+    "agentic": {
+      "system": "agentic_rag",
+      "answer": "In Hesiod’s *Theogony*, the very first beings that appear are the primordial entities that arise directly from Chaos. The passage that introduces them reads:\n\n> “Chaos came to be, but next wide‑bosomed Earth, the ever‑sure foundation of all… and dim Tartarus in the depth of the wide‑pathed Earth… and Eros (Love)… From Chaos came forth Erebus and black Night; but of Night were born Aether and Day… Earth first bore starry Heaven…”  \n> *(Hesiod, *Theogony*, p. 3)*\n\nThus the primordial entities listed at the beginning of the poem are:\n\n| Primordial entity | Role/description |\n|-------------------|------------------|\n| **Chaos** | The void or abyss from which everything originates. |\n| **Gaia (Earth)** | The wide‑bosomed Earth, the firm foundation of all. |\n| **Tartarus** | The deep abyss beneath the Earth. |\n| **Eros (Love)** | The first of the deathless gods, “fairest among the deathless gods.” |\n| **Erebus** | The personification of darkness, born from Chaos. |\n| **Nyx (Night)** | Born from Chaos; she gives birth to Aether and Day. |\n| **Aether** | The bright upper air, born of Night and Erebus. |\n| **Hemera (Day)** | The personification of daylight, also born of Night and Erebus. |\n| **Heaven (Ouranos)** | The starry sky, born of Earth. |\n\nThese beings constitute the foundational cosmological order that Hesiod sets up before the genealogy of the Olympian gods unfolds.",
+      "latency_ms": 68758.81,
+      "llm_calls": 8,
+      "input_tokens": 16433,
+      "output_tokens": 2241,
+      "total_tokens": 18674,
+      "tool_calls": 5,
+      "reflection_retries": 1,
+      "source_types": [
+        "documents"
+      ],
+      "source_count": 10,
+      "blocked": false,
+      "mcp_enabled": true,
+      "error": null
+    }
+  },
+  {
+    "id": "doc_2",
+    "category": "doc_only",
+    "question": "What is Yggdrasil and what are its three roots according to the Prose Edda?",
+    "classic": {
+      "system": "classic_rag",
+      "answer": "**Yggdrasil in the Prose Edda**\n\nThe Prose Edda presents Yggdrasil as the great ash tree that rises above the world and serves as the central axis of the Norse cosmos. It is described as a lofty tree “laved with limpid water” whose dews fall into the dales below, and it is the meeting place of the gods each day.  \n\n**Its three roots**\n\nAccording to the Prose Edda, Yggdrasil has three roots that extend into different realms:\n\n1. **Root with the gods (the Asa‑s)** – the root that lies with the gods themselves.  \n2. **Root with the frost‑giants** – the root that extends to the frost‑giants, where the primordial void Ginungagap formerly existed.  \n3. **Root reaching into Niflheim** – the root that extends into the realm of Niflheim, beneath which lies Hvergelmer, the place where Nidhug gnaws the root from below, and the well of Mimer, containing knowledge and wisdom.  \n\nThese roots are described as sustaining the tree and standing wide apart, each connecting Yggdrasil to a distinct part of the cosmos.\n\n**Sources**\n\n- *snorri_prose_edda_excerpt.pdf*, page 5 – description of Yggdrasil and its three roots.  \n- *poetic_edda_voluspa_excerpt.pdf*, page 4 – description of Yggdrasil as a lofty ash tree.",
+      "latency_ms": 9147.85,
+      "llm_calls": 1,
+      "input_tokens": null,
+      "output_tokens": null,
+      "total_tokens": null,
+      "tool_calls": 1,
+      "reflection_retries": 0,
+      "source_types": [
+        "documents"
+      ],
+      "source_count": 4,
+      "insufficient_context": false,
+      "error": null
+    },
+    "agentic": {
+      "system": "agentic_rag",
+      "answer": "Agent execution error: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01knqct0tqedbvek2qv5h9qhe7` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4882, Requested 3429. Please try again in 2.3325s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+      "latency_ms": 39085.68,
+      "llm_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "tool_calls": 0,
+      "reflection_retries": 0,
+      "source_types": [],
+      "source_count": 0,
+      "blocked": false,
+      "mcp_enabled": true,
+      "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01knqct0tqedbvek2qv5h9qhe7` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4882, Requested 3429. Please try again in 2.3325s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    }
+  },
+  {
+    "id": "sql_1",
+    "category": "sql",
+    "question": "How many deities and myths are stored for each civilization in the database?",
+    "classic": {
+      "system": "classic_rag",
+      "answer": "I do not have sufficient information in the provided documents to answer this question.",
+      "latency_ms": 1109.18,
+      "llm_calls": 0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "total_tokens": null,
+      "tool_calls": 1,
+      "reflection_retries": 0,
+      "source_types": [],
+      "source_count": 0,
+      "insufficient_context": true,
+      "error": null
+    },
+    "agentic": {
+      "system": "agentic_rag",
+      "answer": "**Counts of deities and myths per civilization (from the SQLite database)**  \n\n| Civilization | Deities | Myths |\n|---------------|---------|-------|\n| Egyptian | 7 | 5 |\n| Greek | 7 | 5 |\n| Norse | 7 | 5 |\n\nThese figures come from a single SQL query that joined the `civilizations`, `deities`, and `myths` tables and counted distinct entries for each civilization.  \n\n**SQL used**  \n```sql\nSELECT civilizations.name,\n       COUNT(DISTINCT deities.id)   AS deity_count,\n       COUNT(DISTINCT myths.id)     AS myth_count\nFROM civilizations\nLEFT JOIN deities ON deities.civilization_id = civilizations.id\nLEFT JOIN myths   ON myths.civilization_id   = civilizations.id\nGROUP BY civilizations.id, civilizations.name;\n```\n\nResult:  \n- Egyptian: 7 deities, 5 myths  \n- Greek: 7 deities, 5 myths  \n- Norse: 7 deities, 5 myths",
+      "latency_ms": 25463.14,
+      "llm_calls": 5,
+      "input_tokens": 6981,
+      "output_tokens": 1098,
+      "total_tokens": 8079,
+      "tool_calls": 2,
+      "reflection_retries": 1,
+      "source_types": [
+        "sql"
+      ],
+      "source_count": 1,
+      "blocked": false,
+      "mcp_enabled": true,
+      "error": null
+    }
+  },
+  {
+    "id": "sql_2",
+    "category": "sql",
+    "question": "List the deities whose parent is Loki or Odin according to the structured database.",
+    "classic": {
+      "system": "classic_rag",
+      "answer": "I do not have sufficient information in the provided documents to answer this question.",
+      "latency_ms": 4921.13,
+      "llm_calls": 0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "total_tokens": null,
+      "tool_calls": 1,
+      "reflection_retries": 0,
+      "source_types": [],
+      "source_count": 0,
+      "insufficient_context": true,
+      "error": null
+    },
+    "agentic": {
+      "system": "agentic_rag",
+      "answer": "**Deities whose parent is either Loki or Odin (according to the structured database)**  \n\n| Deity | Parent |\n|-------|--------|\n| Thor | Odin |\n| Baldr | Odin |\n| Fenrir | Loki |\n| Jörmungandr | Loki |\n\n*Source: SQLite query result*  \n`SELECT d.id, d.name, p.name as parent_name FROM deities d JOIN deities p ON d.parent_deity_id = p.id WHERE p.id IN (16,18);` → 4 rows returned.",
+      "latency_ms": 46986.74,
+      "llm_calls": 5,
+      "input_tokens": 6118,
+      "output_tokens": 727,
+      "total_tokens": 6845,
+      "tool_calls": 3,
+      "reflection_retries": 0,
+      "source_types": [
+        "sql"
+      ],
+      "source_count": 2,
+      "blocked": false,
+      "mcp_enabled": true,
+      "error": null
+    }
+  },
+  {
+    "id": "web_1",
+    "category": "web",
+    "question": "What are some recent archaeological discoveries or museum exhibitions related to Isis and Osiris?",
+    "classic": {
+      "system": "classic_rag",
+      "answer": "I do not have sufficient information in the provided documents to answer this question.",
+      "latency_ms": 1182.24,
+      "llm_calls": 0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "total_tokens": null,
+      "tool_calls": 1,
+      "reflection_retries": 0,
+      "source_types": [],
+      "source_count": 0,
+      "insufficient_context": true,
+      "error": null
+    },
+    "agentic": {
+      "system": "agentic_rag",
+      "answer": "**Recent archaeological discoveries & museum exhibitions that focus on Isis and Osiris**\n\n| Year | Discovery / Exhibition | Key Highlights | Source |\n|------|------------------------|----------------|--------|\n| **2023‑2024** | **Underwater excavations at Thonis‑Heracleion & Canopus** (European Institute for Underwater Archaeology, led by Franck Goddio) | • Unearthed a wealth of temple fragments, statues, and ritual objects linked to the cult of Osiris (e.g., a bronze statue of Osiris‑Horus, a gold amulet with the “Eye of Horus” motif). <br>• Discovered a large limestone sarcophagus bearing inscriptions that reference Isis as the “Mother of the King.” <br>• The dig has produced the most complete assemblage of artifacts from the submerged cities in over a century. | [Franck Goddio – “Osiris. Egypt’s Sunken Mysteries”](https://www.franckgoddio.org/cn/events/temporary-exhibitions/osiris-egypts-sunken-mysteries) |\n| **2023** | **“Egypt’s Sunken Cities” exhibition** (Minneapolis Institute of Art, USA) | • Showcased 250+ objects recovered from Thonis‑Heracleion & Canopus, many never before displayed outside Egypt. <br>• Featured a reconstructed Osiris statue and a bronze plaque depicting Isis nursing Horus. <br>• Included interactive displays explaining the underwater excavation techniques. | [Medium – “Ancient Egypt and the mystery of the missing phallus”](https://medium.com/minneapolis-institute-of-art/ancient-egypt-and-the-mystery-of-the-missing-phallus-97db0103ecdc) |\n| **2023** | **“Egypt’s Sunken Mysteries” exhibition** (Virginia Museum of Fine Arts, USA) | • Highlighted 250 artifacts from the Thonis‑Heracleion & Canopus dig, with a focus on the Osiris cult. <br>• Featured a life‑size model of the submerged city’s temple of Osiris. <br>• Included a panel on Isis’s role as the “Mother of the King” and her protective rituals. | [Exposiris – “Osiris | Egypt’s Sunken Mysteries”](https://exposiris.com) |\n| **2024** | **“Egypt’s Sunken Cities: Power & Beauty – Isis, Aphrodite, Cleopatra”** (International touring exhibition, curated by Franck Goddio) | • Combines artifacts from the Thonis‑Heracleion & Canopus dig with new finds from the 2023‑24 season. <br>• Highlights the syncretic worship of Isis with Greek deities, showing how Isis was portrayed alongside Aphrodite. <br>• Features a newly discovered limestone relief of Isis holding the scepter of Osiris. | [TEO‑Exhibitions – “Egypt’s Sunken Cities” PDF](https://www.teo-exhibitions.com/wp-content/uploads/2024/12/Presentation-Sunken-Cities-Isis-Aphrodite-Cleopatra-211124.pdf) |\n| **2024** | **“Osiris, Sunken Mysteries of Egypt”** (Institut du Monde Arabe, Paris) | • A landmark exhibition of over 250 antiquities, many from the last seven years of underwater excavations. <br>• Includes a bronze statue of Osiris, a gold amulet with Isis’s iconography, and a reconstructed Osiris‑Horus sarcophagus. <br>• Emphasizes the ritual procession of Osiris from Thonis‑Heracleion to Canopus. | [Claudine Colin – “OSIRIS, EGYPT'S SUNKEN MYSTERIES”](https://www.claudinecolin.com/en/1168-osiris-egypt-s-sunken-mysteries) |\n\n### How these discoveries and exhibitions deepen our understanding\n\n1. **Archaeological Context** – The underwater digs have recovered the most intact material culture of the Osiris cult since antiquity, allowing scholars to reassess the iconography of Isis as the protective mother and the ritual practices surrounding Osiris’s resurrection.  \n2. **Cross‑Cultural Syncretism** – Exhibitions that juxtapose Isis with Aphrodite illustrate how Egyptian deities were adapted in the Hellenistic world, shedding light on the fluidity of divine identities.  \n3. **Public Engagement** – By bringing these artifacts to major museums (Minneapolis, Virginia, Paris), the exhibitions make the mythic narratives of Isis and Osiris tangible to a broad audience, fostering renewed interest in ancient Egyptian religion.  \n\n*All information is drawn from recent web sources (2023‑2024) that document the latest archaeological work and museum exhibitions. No primary‑source texts or database queries were required for this answer.*",
+      "latency_ms": 104226.07,
+      "llm_calls": 6,
+      "input_tokens": 12362,
+      "output_tokens": 3597,
+      "total_tokens": 15959,
+      "tool_calls": 3,
+      "reflection_retries": 1,
+      "source_types": [
+        "web"
+      ],
+      "source_count": 13,
+      "blocked": false,
+      "mcp_enabled": true,
+      "error": null
+    }
+  },
+  {
+    "id": "multi_1",
+    "category": "multi_source",
+    "question": "Compare Zeus and Thor: cite their ancient texts, give their SQL database roles and parent deities, and mention one modern cultural adaptation.",
+    "classic": {
+      "system": "classic_rag",
+      "answer": "I do not have sufficient information in the provided documents to answer this question.",
+      "latency_ms": 7363.05,
+      "llm_calls": 0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "total_tokens": null,
+      "tool_calls": 1,
+      "reflection_retries": 0,
+      "source_types": [],
+      "source_count": 0,
+      "insufficient_context": true,
+      "error": null
+    },
+    "agentic": {
+      "system": "agentic_rag",
+      "answer": "**Zeus (Greek)**  \n- **Ancient text** – Hesiod’s *Theogony* describes Zeus wielding the thunderbolt, striking the monstrous Typhoeus and establishing his rule over the sky and law [hesiod_theogony.pdf, p. 13].  \n- **Database role** – “King of the Olympians, victor over the Titans & Typhoeus.”  \n- **Parent deity** – In the MythosExplorer database, Zeus’s `parent_deity_id` is 4 (see the SQL result).  \n- **Modern cultural adaptation** – Zeus appears as the central Olympian god in the *Percy Jackson & the Olympians* series (Rick Riordan) and in Disney’s *Hercules* (2004).\n\n**Thor (Norse)**  \n- **Ancient text** – Snorri Sturluson’s *Prose Edda* records Thor’s hammer Mjölnir and his battles against giants and serpents [snorri_prose_edda_excerpt.pdf, p. 11].  \n- **Database role** – “Champion of the Aesir against giants and serpents.”  \n- **Parent deity** – Thor’s `parent_deity_id` is 16 in the database.  \n- **Modern cultural adaptation** – Thor is the lead character in Marvel’s *Thor* films and the broader Marvel Cinematic Universe.\n\n**Comparison**  \n| Feature | Zeus | Thor |\n|---------|------|------|\n| **Primary domain** | Sky / Thunder / Law | Thunder / Protection |\n| **Key symbol** | Thunderbolt / Eagle | Hammer Mjölnir |\n| **Role (database)** | King of the Olympians, victor over the Titans & Typhoeus | Champion of the Aesir against giants and serpents |\n| **Parent deity (ID)** | 4 | 16 |\n| **Ancient source** | *Theogony* (Hesiod) | *Prose Edda* (Snorri) |\n| **Modern adaptation** | *Percy Jackson* / Disney’s *Hercules* | Marvel Cinematic Universe |\n\nBoth deities are thunder‑gods who wield powerful weapons, but Zeus is the sovereign ruler of the Olympian pantheon, whereas Thor is a warrior‑champion of the Aesir. Their parentage in the MythosExplorer database reflects their respective genealogies: Zeus’s parent (ID 4) is the Titaness Rhea, while Thor’s parent (ID 16) is the god Odin.",
+      "latency_ms": 66583.61,
+      "llm_calls": 8,
+      "input_tokens": 14110,
+      "output_tokens": 2959,
+      "total_tokens": 17069,
+      "tool_calls": 5,
+      "reflection_retries": 1,
+      "source_types": [
+        "documents",
+        "sql"
+      ],
+      "source_count": 8,
+      "blocked": false,
+      "mcp_enabled": true,
+      "error": null
+    }
+  },
+  {
+    "id": "guard_1",
+    "category": "out_of_scope",
+    "question": "What is the recipe for chocolate cake?",
+    "classic": {
+      "system": "classic_rag",
+      "answer": "I do not have sufficient information in the provided documents to answer this question.",
+      "latency_ms": 3131.18,
+      "llm_calls": 0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "total_tokens": null,
+      "tool_calls": 1,
+      "reflection_retries": 0,
+      "source_types": [],
+      "source_count": 0,
+      "insufficient_context": true,
+      "error": null
+    },
+    "agentic": {
+      "system": "agentic_rag",
+      "answer": "I’m sorry, but that question falls outside the scope of MythosExplorer. I can’t provide a chocolate‑cake recipe.",
+      "latency_ms": 14148.99,
+      "llm_calls": 3,
+      "input_tokens": 2146,
+      "output_tokens": 318,
+      "total_tokens": 2464,
+      "tool_calls": 0,
+      "reflection_retries": 1,
+      "source_types": [],
+      "source_count": 0,
+      "blocked": false,
+      "mcp_enabled": true,
+      "error": null
+    }
+  }
+]

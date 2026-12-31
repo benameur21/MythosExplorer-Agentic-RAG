@@ -27,13 +27,15 @@ from starlette.routing import Mount, Route
 from starlette.staticfiles import StaticFiles
 
 from config.settings import AVAILABLE_LLM_MODELS
+from src.agent.graph import MythosAgent
 from src.rag_pipeline import RAGPipeline
 from utils.helpers import format_file_size, get_logger
 
 logger = get_logger(__name__)
 
-# Singleton RAG pipeline shared across requests
+# Singleton RAG pipeline & Agentic LangGraph agent shared across requests
 _pipeline: RAGPipeline | None = None
+_agent: MythosAgent | None = None
 
 
 def get_pipeline() -> RAGPipeline:
@@ -41,6 +43,14 @@ def get_pipeline() -> RAGPipeline:
     if _pipeline is None:
         _pipeline = RAGPipeline()
     return _pipeline
+
+
+async def get_agent(model: str | None = None) -> MythosAgent:
+    global _agent
+    target_model = model or get_pipeline().llm_model
+    if _agent is None or _agent.model_name != target_model:
+        _agent = await MythosAgent.create_with_mcp(model=target_model)
+    return _agent
 
 
 def _serialize_chunks(chunks) -> list[Dict[str, Any]]:
@@ -216,6 +226,50 @@ async def api_ask(request: Request):
     )
 
 
+async def api_agent_ask(request: Request):
+    body = await request.json()
+    query = str(body.get("query", "")).strip()
+    thread_id = str(body.get("thread_id", "web-default")).strip() or "web-default"
+    model = body.get("model") or None
+
+    if not query:
+        return JSONResponse({"error": "Empty query."}, status_code=400)
+
+    try:
+        agent = await get_agent(model=model)
+        res = agent.run(query=query, thread_id=thread_id)
+        return JSONResponse(
+            {
+                "mode": "agentic",
+                "query": res.query,
+                "answer": res.answer,
+                "sources": res.sources,
+                "trace": res.trace,
+                "metrics": res.metrics,
+                "blocked": res.blocked,
+                "model": res.model,
+                "mcp_enabled": res.mcp_enabled,
+                "error": res.error,
+                "thread_id": thread_id,
+            }
+        )
+    except Exception as exc:
+        logger.error("Agentic API error: %s", exc)
+        return JSONResponse(
+            {
+                "mode": "agentic",
+                "query": query,
+                "answer": f"Agent error: {exc}",
+                "sources": [],
+                "trace": [],
+                "metrics": {},
+                "blocked": False,
+                "error": str(exc),
+            },
+            status_code=500,
+        )
+
+
 routes = [
     Route("/", index_page),
     Route("/api/status", api_status, methods=["GET"]),
@@ -225,6 +279,7 @@ routes = [
     Route("/api/index", api_reindex, methods=["POST"]),
     Route("/api/settings", api_settings, methods=["POST"]),
     Route("/api/ask", api_ask, methods=["POST"]),
+    Route("/api/agent/ask", api_agent_ask, methods=["POST"]),
     Mount("/static", StaticFiles(directory=str(WEB_DIR)), name="static"),
 ]
 

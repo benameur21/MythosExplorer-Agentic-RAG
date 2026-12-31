@@ -438,6 +438,56 @@
     }
     .chunk-body { line-height: 1.5; white-space: pre-wrap; color: var(--text); }
 
+    /* Agentic RAG badges & trace */
+    .src-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .src-tag.pdf { background: rgba(99, 102, 241, 0.14); color: #4f46e5; }
+    .src-tag.sql { background: rgba(16, 185, 129, 0.14); color: #059669; }
+    .src-tag.web { background: rgba(14, 165, 233, 0.14); color: #0284c7; }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .metric-chip {
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      border-radius: 9px;
+      padding: 7px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .metric-chip small { font-size: 0.68rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.03em; }
+    .metric-chip strong { font-size: 0.86rem; color: var(--text); }
+    .metric-chip.mcp-on strong { color: #059669; }
+    .metric-chip.mcp-off strong { color: #d97706; }
+    .chunk-item.status-warning { border-left-color: #d97706; }
+    .chunk-item.status-error, .chunk-item.status-blocked { border-left-color: #dc2626; }
+    .chunk-item.status-ok { border-left-color: #10b981; }
+    .sql-snippet {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      background: var(--bg-sidebar);
+      padding: 2px 6px;
+      border-radius: 5px;
+      max-width: 340px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
     /* Loading dots */
     .typing { display: inline-flex; gap: 5px; padding: 8px 0; }
     .typing span {
@@ -585,7 +635,8 @@
 
       <div class="section-label" data-i18n="modesLabel">Modes RAG</div>
       <div class="mode-pills" id="modePills">
-        <button class="mode-pill active" data-mode="qa">Chat Q&amp;A</button>
+        <button class="mode-pill active" data-mode="agentic" style="grid-column: span 2;">✨ Agentic RAG</button>
+        <button class="mode-pill" data-mode="qa">Chat Q&amp;A</button>
         <button class="mode-pill" data-mode="compare" data-i18n="modeCompare">Comparaison</button>
         <button class="mode-pill" data-mode="myth" data-i18n="modeMyth">Mythes</button>
         <button class="mode-pill" data-mode="symbol" data-i18n="modeSymbol">Symboles</button>
@@ -645,20 +696,47 @@
         diagMode: "Mode diagnostic",
         sources: "Sources",
         welcomeTitle: "Explorez les mythologies anciennes",
-        welcomeSub: "Réponses ancrées exclusivement dans vos 5 sources primaires (Hésiode, Plutarque, Budge, Eddas).",
+        welcomeSub: "Assistant Agentic RAG multi-sources : 5 PDFs primaires (ChromaDB), SQLite en lecture seule via MCP, et recherche Web (Tavily).",
         placeholder: {
           qa: "Posez une question sur les mythes, dieux ou textes anciens...",
+          agentic: "Question multi-sources (Docs + SQL via MCP + Web + mémoire)...",
           compare: "Thème à comparer (ex : création du monde, chaos, dieux souverains)...",
           myth: "Mythe à explorer (ex : Yggdrasil, Ragnarök, Isis & Osiris, Titans)...",
           symbol: "Symbole ou motif à analyser (ex : serpent, foudre, arbre cosmique)..."
         },
-        hint: "Les réponses viennent uniquement des 5 documents primaires du corpus.",
-        starters: [
-          { tag: "Chat Q&A • Grèce", mode: "qa", q: "Quelles sont les entités primordiales au début de la Théogonie d'Hésiode ?" },
-          { tag: "Comparaison • 3 civilisations", mode: "compare", q: "La création du monde et les forces du chaos" },
-          { tag: "Mythes • Nordique", mode: "myth", q: "Yggdrasil, ses trois racines et les Nornes" },
-          { tag: "Symboles • Transversal", mode: "symbol", q: "serpent dragon Typhon Midgard" }
-        ],
+        hint: "En mode Agentic RAG, l'agent choisit et combine librement Docs, SQL (MCP) et Web avec réflexion et mémoire.",
+        startersByMode: {
+          agentic: [
+            { tag: "Multi-sources • PDF + SQL + Web", mode: "agentic", q: "Compare Zeus et Thor : cite leurs textes anciens, donne leurs parents depuis la base SQL, et mentionne une adaptation moderne." },
+            { tag: "SQL via MCP • Agrégation", mode: "agentic", q: "Combien de divinités et de mythes sont enregistrés pour chaque civilisation dans la base de données ?" },
+            { tag: "Web • Actualité", mode: "agentic", q: "Quelles sont les découvertes archéologiques récentes liées à Isis ?" },
+            { tag: "SQL via MCP • Filiation", mode: "agentic", q: "Liste les divinités dont le parent est Loki ou Odin dans la base de données structurée." }
+          ],
+          qa: [
+            { tag: "PDF • Grèce", mode: "qa", q: "Quelles sont les entités primordiales au début de la Théogonie d'Hésiode ?" },
+            { tag: "PDF • Égypte", mode: "qa", q: "Que raconte Plutarque au sujet d'Isis et d'Osiris ?" },
+            { tag: "PDF • Égypte", mode: "qa", q: "Qu'est-ce que le Papyrus d'Ani mentionné par Budge ?" },
+            { tag: "PDF • Nordique", mode: "qa", q: "Qu'est-ce qu'Yggdrasil et quelles sont ses trois racines ?" }
+          ],
+          compare: [
+            { tag: "Comparaison • 3 civilisations", mode: "compare", q: "La création du monde et les forces du chaos" },
+            { tag: "Comparaison • Souverains", mode: "compare", q: "Zeus, Osiris et Odin : rôles, attributs et légitimité" },
+            { tag: "Comparaison • Monstres", mode: "compare", q: "Les créatures du chaos : Typhon, Seth et Fenrir" },
+            { tag: "Comparaison • Au-delà", mode: "compare", q: "La mort, le destin des âmes et la renaissance du monde" }
+          ],
+          myth: [
+            { tag: "Mythes • Nordique", mode: "myth", q: "Yggdrasil, ses trois racines et les Nornes" },
+            { tag: "Mythes • Nordique", mode: "myth", q: "Ragnarök, la bataille finale et la régénération de la terre" },
+            { tag: "Mythes • Grèce", mode: "myth", q: "La Titanomachie et la victoire de Zeus contre Typhoeus" },
+            { tag: "Mythes • Égypte", mode: "myth", q: "La mort et la résurrection d'Osiris racontées par Plutarque" }
+          ],
+          symbol: [
+            { tag: "Symboles • Transversal", mode: "symbol", q: "serpent dragon Typhon Midgard" },
+            { tag: "Symboles • Pouvoir", mode: "symbol", q: "foudre tonnerre marteau Mjollnir" },
+            { tag: "Symboles • Cosmos", mode: "symbol", q: "arbre cosmique Yggdrasil ciel terre" },
+            { tag: "Symboles • Lumière", mode: "symbol", q: "soleil horizon Râ renaissance" }
+          ]
+        },
         corpusTitle: "Corpus et index vectoriel",
         uploadBtn: "＋ Ajouter PDF / TXT",
         reindexBtn: "↻ Réindexer",
@@ -683,20 +761,47 @@
         diagMode: "Diagnostic mode",
         sources: "Sources",
         welcomeTitle: "Explore ancient mythologies",
-        welcomeSub: "Answers grounded strictly in your 5 primary sources (Hesiod, Plutarch, Budge, Eddas).",
+        welcomeSub: "Multi-source Agentic RAG assistant: 5 primary-source PDFs (ChromaDB), read-only SQLite via MCP, and live Web search (Tavily).",
         placeholder: {
           qa: "Ask a question about ancient myths, gods, or primary texts...",
+          agentic: "Multi-source question (Docs + SQL via MCP + Web + memory)...",
           compare: "Topic to compare (e.g., creation, chaos, sovereign gods)...",
           myth: "Myth to explore (e.g., Yggdrasil, Ragnarok, Isis & Osiris, Titans)...",
           symbol: "Symbol or motif (e.g., serpent, thunderbolt, world tree)..."
         },
-        hint: "Answers come exclusively from the 5 primary-source documents in the corpus.",
-        starters: [
-          { tag: "Q&A • Greek", mode: "qa", q: "What are the primordial entities at the beginning of Hesiod's Theogony?" },
-          { tag: "Compare • 3 Civilizations", mode: "compare", q: "Creation of the world and forces of chaos" },
-          { tag: "Myths • Norse", mode: "myth", q: "Yggdrasil, its three roots, and the Norns" },
-          { tag: "Symbols • Cross-source", mode: "symbol", q: "serpent dragon Typhon Midgard" }
-        ],
+        hint: "In Agentic RAG mode, the agent autonomously selects and combines Docs, SQL (MCP), and Web with reflection and memory.",
+        startersByMode: {
+          agentic: [
+            { tag: "Multi-source • PDF + SQL + Web", mode: "agentic", q: "Compare Zeus and Thor: cite their ancient texts, give their parent deities from the SQL database, and mention one modern adaptation." },
+            { tag: "SQL via MCP • Aggregation", mode: "agentic", q: "How many deities and myths are stored for each civilization in the database?" },
+            { tag: "Web • Recent", mode: "agentic", q: "What are some recent archaeological discoveries related to Isis?" },
+            { tag: "SQL via MCP • Lineage", mode: "agentic", q: "List the deities whose parent is Loki or Odin according to the structured database." }
+          ],
+          qa: [
+            { tag: "PDF • Greek", mode: "qa", q: "What are the primordial entities at the beginning of Hesiod's Theogony?" },
+            { tag: "PDF • Egyptian", mode: "qa", q: "What does Plutarch say about Isis and Osiris?" },
+            { tag: "PDF • Egyptian", mode: "qa", q: "What is the Papyrus of Ani mentioned by Budge?" },
+            { tag: "PDF • Norse", mode: "qa", q: "What is Yggdrasil and what are its three roots?" }
+          ],
+          compare: [
+            { tag: "Compare • 3 Civilizations", mode: "compare", q: "Creation of the world and forces of chaos" },
+            { tag: "Compare • Chief Gods", mode: "compare", q: "Zeus, Osiris, and Odin: roles, attributes, and kingship" },
+            { tag: "Compare • Monsters", mode: "compare", q: "Forces of chaos: Typhoeus, Seth, and Fenrir" },
+            { tag: "Compare • Afterlife", mode: "compare", q: "Death, fate of the soul, and renewal of the world" }
+          ],
+          myth: [
+            { tag: "Myths • Norse", mode: "myth", q: "Yggdrasil, its three roots, and the Norns" },
+            { tag: "Myths • Norse", mode: "myth", q: "Ragnarok, the final battle, and the regeneration of the earth" },
+            { tag: "Myths • Greek", mode: "myth", q: "The Titanomachy and Zeus's battle against Typhoeus" },
+            { tag: "Myths • Egyptian", mode: "myth", q: "The death and restoration of Osiris in Plutarch" }
+          ],
+          symbol: [
+            { tag: "Symbols • Cross-source", mode: "symbol", q: "serpent dragon Typhon Midgard" },
+            { tag: "Symbols • Power", mode: "symbol", q: "thunderbolt lightning hammer Mjollnir" },
+            { tag: "Symbols • Cosmos", mode: "symbol", q: "world tree Yggdrasil sky earth" },
+            { tag: "Symbols • Light", mode: "symbol", q: "sun horizon Ra rebirth" }
+          ]
+        },
         corpusTitle: "Corpus & vector index",
         uploadBtn: "＋ Add PDF / TXT",
         reindexBtn: "↻ Reindex",
@@ -714,7 +819,7 @@
       lang: "fr",
       dark: false,
       diag: false,
-      mode: "qa",
+      mode: "agentic",
       view: "chat", // "chat" | "corpus"
       sessions: [],
       activeSessionId: null,
@@ -794,12 +899,13 @@
 
       if (!s || s.messages.length === 0) {
         $("topbarTitle").textContent = "MythosExplorer";
+        const modeStarters = (tr.startersByMode && tr.startersByMode[state.mode]) || tr.startersByMode.agentic;
         inner.innerHTML = `
           <div class="welcome">
             <h1>${tr.welcomeTitle}</h1>
             <p>${tr.welcomeSub}</p>
             <div class="starter-grid">
-              ${tr.starters.map((st, i) => `
+              ${modeStarters.map((st, i) => `
                 <button class="starter-card" data-idx="${i}">
                   <small>${st.tag}</small>
                   <span>${st.q}</span>
@@ -810,7 +916,7 @@
         `;
         inner.querySelectorAll(".starter-card").forEach((card) => {
           card.onclick = () => {
-            const st = tr.starters[Number(card.dataset.idx)];
+            const st = modeStarters[Number(card.dataset.idx)];
             state.mode = st.mode;
             applyTranslations();
             sendQuery(st.q);
@@ -833,20 +939,56 @@
           div.className = "msg-assistant";
           let html = formatAnswerWithBadges(m.content, m.sources);
           if (m.sources && m.sources.length > 0) {
-            html += `<div class="sources-block"><div class="sources-title">${tr.sources}</div>`;
+            html += `<div class="sources-block"><div class="sources-title">${tr.sources} (${m.sources.length})</div>`;
             m.sources.forEach((src, i) => {
+              const stype = src.source_type || "documents";
+              const tagClass = stype === "sql" ? "sql" : (stype === "web" ? "web" : "pdf");
+              const typeBadge = stype === "sql" ? "SQL" : (stype === "web" ? "WEB" : "PDF");
+              const label = src.label || src.title || src.document_name || "Source";
+              const extra = stype === "sql" && src.sql_query
+                ? `<span class="sql-snippet" title="${escapeHtml(src.sql_query)}">${escapeHtml(src.sql_query)}</span>`
+                : `<span class="source-myth">${escapeHtml(src.mythology || "")}</span>`;
+              const right = stype === "sql"
+                ? `<span class="source-page">SQLite • MCP</span>`
+                : (stype === "web" && src.url
+                    ? `<a class="source-page" href="${escapeHtml(src.url)}" target="_blank" rel="noopener">Link ↗</a>`
+                    : (src.page ? `<span class="source-page">p. ${src.page}</span>` : ""));
               html += `
                 <div class="source-row">
                   <div class="source-left">
                     <span class="cite-badge">${i + 1}</span>
-                    <span class="source-doc">${escapeHtml(src.title || src.document_name)}</span>
-                    <span class="source-myth">${escapeHtml(src.mythology || "")}</span>
+                    <span class="src-tag ${tagClass}">${typeBadge}</span>
+                    <span class="source-doc">${escapeHtml(label)}</span>
+                    ${extra}
                   </div>
-                  <span class="source-page">p. ${src.page}</span>
+                  ${right}
                 </div>
               `;
             });
             html += `</div>`;
+          }
+          if (state.diag && m.agent_metrics && Object.keys(m.agent_metrics).length > 0) {
+            const mt = m.agent_metrics;
+            html += `<div class="diag-box">
+              <div class="metrics-grid">
+                <div class="metric-chip"><small>LLM calls</small><strong>${mt.llm_calls ?? 0}</strong></div>
+                <div class="metric-chip"><small>Tools</small><strong>${mt.tool_calls ?? 0}</strong></div>
+                <div class="metric-chip"><small>Tokens</small><strong>${mt.total_tokens ?? 0}</strong></div>
+                <div class="metric-chip"><small>Latency</small><strong>${((mt.latency_ms ?? 0) / 1000).toFixed(1)} s</strong></div>
+                <div class="metric-chip"><small>Retries</small><strong>${mt.reflection_retries ?? 0}</strong></div>
+                <div class="metric-chip ${m.mcp_enabled ? "mcp-on" : "mcp-off"}"><small>MCP</small><strong>${m.mcp_enabled ? "ON" : "Fallback"}</strong></div>
+              </div>
+              ${(m.trace || []).map((ev) => `
+                <div class="chunk-item status-${escapeHtml(ev.status || "ok")}">
+                  <div class="chunk-meta">
+                    <span>#${ev.step}</span>
+                    <span>${escapeHtml(ev.node)}</span>
+                    <span>${escapeHtml(ev.status || "ok")}</span>
+                  </div>
+                  <div class="chunk-body"><strong>${escapeHtml(ev.action)}</strong> — ${escapeHtml(ev.observation || "")}</div>
+                </div>
+              `).join("")}
+            </div>`;
           }
           if (state.diag && m.retrieved_chunks && m.retrieved_chunks.length > 0) {
             html += `<div class="diag-box">`;
@@ -944,9 +1086,14 @@
         loadCorpus();
       };
       $("btnReindex").onclick = async () => {
-        $("btnReindex").disabled = true;
-        await fetch("/api/index", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ force: true }) });
-        await loadCorpus();
+        const btn = $("btnReindex");
+        btn.disabled = true;
+        btn.textContent = state.lang === "fr" ? "⏳ Indexation (1–2 min)..." : "⏳ Indexing (1–2 min)...";
+        try {
+          await fetch("/api/index", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ force: true }) });
+        } finally {
+          await loadCorpus();
+        }
       };
       inner.querySelectorAll("[data-del]").forEach((b) => {
         b.onclick = async () => {
@@ -974,17 +1121,25 @@
       render();
 
       try {
-        const res = await fetch("/api/ask", {
+        const isAgentic = state.mode === "agentic";
+        const endpoint = isAgentic ? "/api/agent/ask" : "/api/ask";
+        const payload = isAgentic
+          ? { query: q, thread_id: s.id }
+          : { query: q, mode: state.mode };
+        const res = await fetch(endpoint, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ query: q, mode: state.mode })
+          body: JSON.stringify(payload)
         });
         const data = await res.json();
         s.messages.push({
           role: "assistant",
           content: data.error || data.answer,
           sources: data.sources || [],
-          retrieved_chunks: data.retrieved_chunks || []
+          retrieved_chunks: data.retrieved_chunks || [],
+          trace: data.trace || [],
+          agent_metrics: data.metrics || null,
+          mcp_enabled: Boolean(data.mcp_enabled)
         });
       } catch (err) {
         s.messages.push({ role: "assistant", content: "Connection error: " + err, sources: [], retrieved_chunks: [] });

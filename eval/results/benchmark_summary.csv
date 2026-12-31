@@ -1,0 +1,15 @@
+id,category,system,latency_ms,llm_calls,total_tokens,tool_calls,reflection_retries,source_types,source_count
+doc_1,doc_only,classic_rag,20828.71,1,,1,0,documents,4
+doc_1,doc_only,agentic_rag,68758.81,8,18674,5,1,documents,10
+doc_2,doc_only,classic_rag,9147.85,1,,1,0,documents,4
+doc_2,doc_only,agentic_rag,39085.68,0,0,0,0,,0
+sql_1,sql,classic_rag,1109.18,0,,1,0,,0
+sql_1,sql,agentic_rag,25463.14,5,8079,2,1,sql,1
+sql_2,sql,classic_rag,4921.13,0,,1,0,,0
+sql_2,sql,agentic_rag,46986.74,5,6845,3,0,sql,2
+web_1,web,classic_rag,1182.24,0,,1,0,,0
+web_1,web,agentic_rag,104226.07,6,15959,3,1,web,13
+multi_1,multi_source,classic_rag,7363.05,0,,1,0,,0
+multi_1,multi_source,agentic_rag,66583.61,8,17069,5,1,"documents,sql",8
+guard_1,out_of_scope,classic_rag,3131.18,0,,1,0,,0
+guard_1,out_of_scope,agentic_rag,14148.99,3,2464,0,1,,0

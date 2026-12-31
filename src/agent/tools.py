@@ -69,12 +69,10 @@ def build_doc_search_tool(
                 {
                     "rank": c.rank,
                     "document_name": c.document_name,
-                    "title": c.title,
                     "page": c.page,
                     "mythology": c.mythology,
                     "similarity_score": c.similarity_score,
-                    "source_url": c.source_url,
-                    "content": c.content,
+                    "content": (c.content[:650] + "...") if len(c.content) > 650 else c.content,
                 }
                 for c in chunks
             ]
@@ -86,7 +84,6 @@ def build_doc_search_tool(
                     "result_count": len(results),
                     "results": results,
                 },
-                indent=2,
                 ensure_ascii=False,
             )
         except Exception as exc:
@@ -151,7 +148,7 @@ def build_web_search_tool(
                 {
                     "title": r.get("title", ""),
                     "url": r.get("url", ""),
-                    "content": r.get("content", ""),
+                    "content": (str(r.get("content", ""))[:500] + "...") if len(str(r.get("content", ""))) > 500 else str(r.get("content", "")),
                     "score": r.get("score"),
                 }
                 for r in raw_results
@@ -163,7 +160,6 @@ def build_web_search_tool(
                     "result_count": len(results),
                     "results": results,
                 },
-                indent=2,
                 ensure_ascii=False,
             )
         except Exception as exc:

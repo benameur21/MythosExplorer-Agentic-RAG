@@ -50,7 +50,7 @@ DEFAULT_SIMILARITY_THRESHOLD = float(os.getenv("SIMILARITY_THRESHOLD", "0.25"))
 
 # Groq LLM defaults
 GROQ_API_KEY = os.getenv("GROQ_API_KEY", "").strip()
-DEFAULT_LLM_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
+DEFAULT_LLM_MODEL = os.getenv("GROQ_MODEL", "qwen/qwen3.8-27b")
 AVAILABLE_LLM_MODELS = [
     "openai/gpt-oss-120b",
     "qwen/qwen3.8-27b",

@@ -16,6 +16,8 @@ Features satisfying the cahier des charges:
 
 from __future__ import annotations
 
+import asyncio
+import concurrent.futures
 import json
 import os
 import time
@@ -71,6 +73,56 @@ Check:
 
 Reply with STRICT JSON only:
 {{"passed": true or false, "feedback": "short actionable instruction if false, else empty string"}}"""
+
+
+def _invoke_tool_safely(tool_obj: BaseTool, tool_args: Dict[str, Any]) -> Any:
+    """Invoke both sync LangChain tools and async-only MCP StructuredTools safely."""
+    try:
+        return tool_obj.invoke(tool_args)
+    except NotImplementedError:
+        # MCP adapter tools are async-only; run ainvoke() in a dedicated thread
+        # so it works cleanly even inside an active event loop (Starlette/uvicorn).
+        with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
+            return pool.submit(asyncio.run, tool_obj.ainvoke(tool_args)).result()
+
+
+def _normalize_tool_output(raw_output: Any) -> str:
+    """Convert tool output (including MCP list-of-content-blocks) into a plain string."""
+    if isinstance(raw_output, str):
+        return raw_output
+    if isinstance(raw_output, list):
+        parts: List[str] = []
+        for item in raw_output:
+            if isinstance(item, dict) and "text" in item:
+                parts.append(str(item["text"]))
+            else:
+                parts.append(str(item))
+        return "\n".join(parts).strip()
+    return json.dumps(raw_output, ensure_ascii=False)
+
+
+def _trim_messages_for_llm(messages: List[BaseMessage], max_tool_chars: int = 2400, keep_recent: int = 12) -> List[BaseMessage]:
+    """Keep recent conversation memory (always keeping a HumanMessage) while capping ToolMessages."""
+    recent = messages[-keep_recent:] if len(messages) > keep_recent else list(messages)
+    # Qwen/chat templates require at least one HumanMessage in the list
+    if not any(isinstance(m, HumanMessage) for m in recent):
+        for m in reversed(messages):
+            if isinstance(m, HumanMessage):
+                recent.insert(0, m)
+                break
+    trimmed: List[BaseMessage] = []
+    for idx, msg in enumerate(recent):
+        if isinstance(msg, ToolMessage):
+            content = str(msg.content or "")
+            limit = max_tool_chars if idx >= len(recent) - 4 else 600
+            if len(content) > limit:
+                content = content[:limit] + "...[truncated for context limit]"
+            trimmed.append(
+                ToolMessage(content=content, tool_call_id=msg.tool_call_id, name=msg.name)
+            )
+        else:
+            trimmed.append(msg)
+    return trimmed
 
 
 def _extract_usage(ai_message: Any) -> Tuple[int, int, int]:
@@ -161,6 +213,7 @@ class MythosAgent:
                 api_key=api_key,
                 model=self.model_name,
                 temperature=self.temperature,
+                max_tokens=int(os.getenv("AGENT_MAX_TOKENS", "700")),
             )
 
         self.llm_with_tools = (
@@ -271,19 +324,18 @@ class MythosAgent:
         trace: List[TraceEvent] = list(state.get("trace", []))
         iterations = int(state.get("iterations", 0)) + 1
 
-        prompt_messages: List[BaseMessage] = [SystemMessage(content=_SYSTEM_PROMPT)]
+        # Put reflection feedback INSIDE the single leading SystemMessage
+        # (Qwen chat templates reject trailing/multiple SystemMessages.)
+        system_text = _SYSTEM_PROMPT
         feedback = state.get("reflection_feedback")
         if feedback:
-            prompt_messages.append(
-                SystemMessage(
-                    content=(
-                        f"REFLECTION FEEDBACK (attempt {state.get('reflection_retries', 0)}): "
-                        f"{feedback}\n"
-                        "Reformulate your tool query if needed, gather stronger evidence, and produce an improved final answer."
-                    )
-                )
+            system_text += (
+                f"\n\nREFLECTION FEEDBACK (attempt {state.get('reflection_retries', 0)}): "
+                f"{feedback}\n"
+                "Reformulate your tool query if needed, gather stronger evidence, and produce an improved final answer."
             )
-        prompt_messages.extend(messages)
+        prompt_messages: List[BaseMessage] = [SystemMessage(content=system_text)]
+        prompt_messages.extend(_trim_messages_for_llm(messages))
 
         response = self.llm_with_tools.invoke(prompt_messages)
         inp, out, tot = _extract_usage(response)
@@ -293,7 +345,7 @@ class MythosAgent:
         metrics["total_tokens"] += tot
 
         tool_calls = getattr(response, "tool_calls", None) or []
-        if tool_calls:
+        if tool_calls and iterations < state.get("max_iterations", self.max_iterations):
             names = ", ".join(tc.get("name", "?") for tc in tool_calls)
             trace.append(
                 {
@@ -311,6 +363,26 @@ class MythosAgent:
                 "trace": trace,
                 "reflection_feedback": None,
             }
+
+        # If max_iterations was reached while the model still requested tools,
+        # force one final no-tool synthesis call so draft_answer is never empty.
+        if tool_calls:
+            # Use HumanMessage (not SystemMessage) so Qwen/Groq templates always render cleanly
+            synth_messages = prompt_messages + [
+                HumanMessage(
+                    content=(
+                        "You have reached the maximum number of tool calls. "
+                        "Do NOT call any more tools. Synthesize the best possible final answer "
+                        "in the user's language using ONLY the evidence gathered above, with citations."
+                    )
+                )
+            ]
+            response = self.llm.invoke(synth_messages)
+            inp2, out2, tot2 = _extract_usage(response)
+            metrics["llm_calls"] += 1
+            metrics["input_tokens"] += inp2
+            metrics["output_tokens"] += out2
+            metrics["total_tokens"] += tot2
 
         draft = str(getattr(response, "content", "") or "").strip()
         trace.append(
@@ -372,8 +444,8 @@ class MythosAgent:
                 continue
 
             try:
-                raw_output = tool_obj.invoke(t_args)
-                output_str = raw_output if isinstance(raw_output, str) else json.dumps(raw_output, ensure_ascii=False)
+                raw_output = _invoke_tool_safely(tool_obj, t_args)
+                output_str = _normalize_tool_output(raw_output)
                 extracted = extract_sources_from_tool_output(t_name, output_str)
                 sources.extend(extracted)
                 obs = summarize_tool_observation(output_str)
