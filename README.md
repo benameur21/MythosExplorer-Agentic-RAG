@@ -1,11 +1,11 @@
-# 🏛️ MythosExplorer — Agentic RAG (Architecture 1 + MCP)
+# 🏛️ MythosExplorer — Agentic RAG 
 
 **An Autonomous Multi-Source Agentic RAG Assistant for Exploring & Comparing Ancient Mythologies**
 
 MythosExplorer evolves a classic single-source RAG application into an autonomous **LangGraph Single-Agent system** (Architecture 1) capable of dynamically **selecting, querying, combining, and verifying** three complementary information sources:
 
 1. **📄 Document Retrieval (ChromaDB + `BAAI/bge-m3`)** — 5 authentic public-domain primary-source PDFs (Greek, Egyptian, and Norse mythologies) with exact page citations (`[document_name, p. X]`).
-2. **🗄️ Structured SQL Retrieval via MCP (`+1 bonus`)** — Read-only SQLite database (`data/mythos.db`, 3 relational tables with foreign keys) exposed through a **FastMCP** (`stdio`) server with double-layer read-only guardrails.
+2. **🗄️ Structured SQL Retrieval via MCP — Read-only SQLite database (`data/mythos.db`, 3 relational tables with foreign keys) exposed through a **FastMCP** (`stdio`) server with double-layer read-only guardrails.
 3. **🌐 Live Web Search (Tavily)** — External and recent information (archaeological discoveries, museum exhibitions, modern adaptations) with clickable source URLs.
 
 ---
